@@ -3,8 +3,7 @@ interface User {
     name: string;
 }
 
-// Esta clase viola el Principio de Responsabilidad Única (SRP)
-class UserBloc {
+class UserService {
 
     loadUser( id: number ) {
         // Simula la carga de un usuario
@@ -16,10 +15,18 @@ class UserBloc {
         console.log('Guardando en base de datos:', user );
     }
 
-    notifyUser() {
-        // Simula el envío de notificaciones
+}
+
+class Mailer {
+
+    sendEmail() {
+        // Simula el envío de correo
         console.log('Enviando correo a los usuarios');
     }
+
+}
+
+class SubscriptionBloc {
 
     onAddSubscription( subscriptionId: number ) {
         // Simula la gestión de suscripciones
@@ -28,7 +35,46 @@ class UserBloc {
 
 }
 
-const userBloc = new UserBloc();
+// Paso 4: UserBloc recibe dependencias por inyección en el constructor
+class UserBloc {
+
+    private userService: UserService;
+    private mailer: Mailer;
+    private subscriptionBloc: SubscriptionBloc;
+
+    constructor(
+        userService: UserService,
+        mailer: Mailer,
+        subscriptionBloc: SubscriptionBloc
+    ) {
+        this.userService = userService;
+        this.mailer = mailer;
+        this.subscriptionBloc = subscriptionBloc;
+    }
+
+    loadUser( id: number ) {
+        this.userService.loadUser( id );
+    }
+
+    saveUser( user: User ) {
+        this.userService.saveUser( user );
+    }
+
+    notifyUser() {
+        this.mailer.sendEmail();
+    }
+
+    onAddSubscription( subscriptionId: number ) {
+        this.subscriptionBloc.onAddSubscription( subscriptionId );
+    }
+
+}
+
+const userBloc = new UserBloc(
+    new UserService(),
+    new Mailer(),
+    new SubscriptionBloc()
+);
 
 userBloc.loadUser(10);
 userBloc.saveUser({ id: 10, name: 'Fernando' });
