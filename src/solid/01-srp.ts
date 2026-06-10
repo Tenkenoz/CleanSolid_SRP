@@ -3,7 +3,6 @@ interface User {
     name: string;
 }
 
-// Paso 2: UserService centraliza las peticiones de datos
 class UserService {
 
     loadUser( id: number ) {
@@ -14,6 +13,16 @@ class UserService {
     saveUser( user: User ) {
         // Simula el guardado en base de datos
         console.log('Guardando en base de datos:', user );
+    }
+
+}
+
+// Paso 3: Mailer delega el envío de correos
+class Mailer {
+
+    sendEmail() {
+        // Simula el envío de correo
+        console.log('Enviando correo a los usuarios');
     }
 
 }
@@ -30,6 +39,7 @@ class SubscriptionBloc {
 class UserBloc {
 
     private userService = new UserService();
+    private mailer = new Mailer();
     private subscriptionBloc = new SubscriptionBloc();
 
     loadUser( id: number ) {
@@ -41,8 +51,7 @@ class UserBloc {
     }
 
     notifyUser() {
-        // Simula el envío de notificaciones
-        console.log('Enviando correo a los usuarios');
+        this.mailer.sendEmail();
     }
 
     onAddSubscription( subscriptionId: number ) {
