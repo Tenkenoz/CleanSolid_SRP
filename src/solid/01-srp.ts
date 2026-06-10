@@ -3,7 +3,21 @@ interface User {
     name: string;
 }
 
-// Paso 1: SubscriptionBloc extraído de UserBloc
+// Paso 2: UserService centraliza las peticiones de datos
+class UserService {
+
+    loadUser( id: number ) {
+        // Simula la carga de un usuario
+        console.log('Cargando usuario con id:', id);
+    }
+
+    saveUser( user: User ) {
+        // Simula el guardado en base de datos
+        console.log('Guardando en base de datos:', user );
+    }
+
+}
+
 class SubscriptionBloc {
 
     onAddSubscription( subscriptionId: number ) {
@@ -15,16 +29,15 @@ class SubscriptionBloc {
 
 class UserBloc {
 
+    private userService = new UserService();
     private subscriptionBloc = new SubscriptionBloc();
 
     loadUser( id: number ) {
-        // Simula la carga de un usuario
-        console.log('Cargando usuario con id:', id);
+        this.userService.loadUser( id );
     }
 
     saveUser( user: User ) {
-        // Simula el guardado en base de datos
-        console.log('Guardando en base de datos:', user );
+        this.userService.saveUser( user );
     }
 
     notifyUser() {
