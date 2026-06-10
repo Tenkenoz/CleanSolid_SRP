@@ -3,8 +3,19 @@ interface User {
     name: string;
 }
 
-// Esta clase viola el Principio de Responsabilidad Única (SRP)
+// Paso 1: SubscriptionBloc extraído de UserBloc
+class SubscriptionBloc {
+
+    onAddSubscription( subscriptionId: number ) {
+        // Simula la gestión de suscripciones
+        console.log('Agregando suscripción:', subscriptionId );
+    }
+
+}
+
 class UserBloc {
+
+    private subscriptionBloc = new SubscriptionBloc();
 
     loadUser( id: number ) {
         // Simula la carga de un usuario
@@ -22,8 +33,7 @@ class UserBloc {
     }
 
     onAddSubscription( subscriptionId: number ) {
-        // Simula la gestión de suscripciones
-        console.log('Agregando suscripción:', subscriptionId );
+        this.subscriptionBloc.onAddSubscription( subscriptionId );
     }
 
 }
