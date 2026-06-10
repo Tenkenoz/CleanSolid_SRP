@@ -17,7 +17,6 @@ class UserService {
 
 }
 
-// Paso 3: Mailer delega el envío de correos
 class Mailer {
 
     sendEmail() {
@@ -36,11 +35,22 @@ class SubscriptionBloc {
 
 }
 
+// Paso 4: UserBloc recibe dependencias por inyección en el constructor
 class UserBloc {
 
-    private userService = new UserService();
-    private mailer = new Mailer();
-    private subscriptionBloc = new SubscriptionBloc();
+    private userService: UserService;
+    private mailer: Mailer;
+    private subscriptionBloc: SubscriptionBloc;
+
+    constructor(
+        userService: UserService,
+        mailer: Mailer,
+        subscriptionBloc: SubscriptionBloc
+    ) {
+        this.userService = userService;
+        this.mailer = mailer;
+        this.subscriptionBloc = subscriptionBloc;
+    }
 
     loadUser( id: number ) {
         this.userService.loadUser( id );
@@ -60,7 +70,11 @@ class UserBloc {
 
 }
 
-const userBloc = new UserBloc();
+const userBloc = new UserBloc(
+    new UserService(),
+    new Mailer(),
+    new SubscriptionBloc()
+);
 
 userBloc.loadUser(10);
 userBloc.saveUser({ id: 10, name: 'Fernando' });
